@@ -1,33 +1,35 @@
-import React from "react";
+import { useState } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
 import Contact from "./pages/Contact";
+import { PROFILE } from "./data/portfolio";
 
 function App() {
+  const [selectedSkill, setSelectedSkill] = useState(null);
+
   return (
-    <div style={{ backgroundColor: "#f0f0f0", minHeight: "100vh" }}>
+    <div className="app-shell">
       <Navbar />
 
-      <Hero />
-      <About />
-      <Projects />
-      <Contact />
+      <main>
+        <Hero />
+        <About
+          selectedSkill={selectedSkill}
+          onSelectSkill={setSelectedSkill}
+        />
+        <Projects
+          selectedSkill={selectedSkill}
+          onClearSkill={() => setSelectedSkill(null)}
+        />
+        <Contact />
+      </main>
 
-      {/* Footer sederhana */}
-      <footer
-        style={{
-          padding: "4rem 2rem",
-          textAlign: "center",
-          color: "#4A5568",
-          backgroundColor: "#f0f0f0",
-          borderTop: "1px solid #CBD5E1",
-        }}
-      >
-        <p>
-          © {new Date().getFullYear()} Azfar Arafi Shofyan. Built with React &
-          Framer Motion.
+      <footer className="site-footer">
+        <p className="site-footer-text">
+          © {new Date().getFullYear()} {PROFILE.name} · Built with React &amp;
+          Framer Motion
         </p>
       </footer>
     </div>

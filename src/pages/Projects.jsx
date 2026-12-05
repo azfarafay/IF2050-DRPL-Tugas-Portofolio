@@ -1,162 +1,162 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { PROJECTS } from "../data/portfolio";
+import {
+  ArrowUpRightIcon,
+  GitHubIcon,
+  PlusMinusIcon,
+} from "../components/Icons";
+import "./Projects.css";
 
-const Projects = () => {
-  const containerStyle = {
-    padding: "6rem 2rem",
-    background: "#f0f0f0", // Light background
-    color: "#2D3748", // Dark text
-    fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
-    minHeight: "100vh",
-  };
-
-  const headerStyle = {
-    textAlign: "center",
-    marginBottom: "5rem",
-  };
-
-  const titleStyle = {
-    fontSize: "3.5rem",
-    fontWeight: "800",
-    color: "#38B2AC", // Teal accent
-    marginBottom: "1rem",
-    letterSpacing: "-0.02em",
-  };
-
-  const gridStyle = {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(350px, 1fr))",
-    gap: "3rem",
-    maxWidth: "1200px",
-    margin: "0 auto",
-  };
-
-  const cardStyle = {
-    background: "#EDF2F7", // Card background
-    borderRadius: "20px",
-    padding: "2.5rem",
-    border: "1px solid #CBD5E1", // Light border
-    display: "flex",
-    flexDirection: "column",
-    position: "relative",
-    overflow: "hidden",
-  };
-
-  const projectTitleStyle = {
-    fontSize: "1.8rem",
-    fontWeight: "700",
-    color: "#2D3748", // Dark text
-    marginBottom: "0.75rem",
-  };
-
-  const roleStyle = {
-    fontSize: "0.95rem",
-    color: "#38B2AC", // Teal accent
-    fontWeight: "700",
-    textTransform: "uppercase",
-    letterSpacing: "0.1em",
-    marginBottom: "0.5rem",
-  };
-
-  const dateStyle = {
-    fontSize: "0.9rem",
-    color: "#4A5568", // Secondary text
-    marginBottom: "1.5rem",
-    display: "block",
-  };
-
-  const descStyle = {
-    fontSize: "1.1rem",
-    lineHeight: "1.7",
-    color: "#4A5568", // Secondary text
-    marginBottom: "2rem",
-  };
-
-  const tagContainerStyle = {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "0.75rem",
-    marginTop: "auto",
-  };
-
-  const tagStyle = {
-    background: "rgba(56, 178, 172, 0.1)", // Teal transparency
-    color: "#38B2AC", // Teal accent
-    padding: "0.4rem 1rem",
-    borderRadius: "10px",
-    fontSize: "0.85rem",
-    fontWeight: "600",
-    border: "1px solid rgba(56, 178, 172, 0.2)",
-  };
-
-  const projects = [
-    {
-      title: "B2B Roastery Management Platform",
-      role: "Full Stack Developer",
-      date: "Februari 2026 - Juni 2026",
-      desc: "Mendigitalisasi manajemen inventaris dan transaksi antara Roastery kopi dan Coffee Shop. Membangun arsitektur decoupled dengan keamanan tingkat lanjut (JWT, Cloudflare Zero Trust) dan dashboard analitik interaktif.",
-      tags: ["React.js", "Node.js", "Express.js", "MySQL", "JWT"],
-    },
-    {
-      title: "Program Manajemen Rumah Sakit",
-      role: "Developer",
-      date: "April 2025 - Juni 2025",
-      desc: "Mengembangkan program berbasis C untuk manajemen data medis terpadu. Menerapkan struktur data kompleks seperti array dan struct, serta algoritma sorting dan searching untuk efisiensi pengolahan data pasien.",
-      tags: [
-        "C Language",
-        "Algorithms",
-        "Data Structures",
-        "Modular Programming",
-      ],
-    },
-  ];
+const Projects = ({ selectedSkill, onClearSkill }) => {
+  const [expandedId, setExpandedId] = useState(PROJECTS[0].id);
 
   return (
-    <div style={containerStyle} id="projects">
-      <motion.header
-        style={headerStyle}
-        initial={{ opacity: 0, y: -20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8 }}
-      >
-        <h1 style={titleStyle}>Projects</h1>
-        <p style={{ color: "#4A5568", fontSize: "1.2rem" }}>
-          Eksplorasi solusi teknis dan pengembangan sistem informasi.
-        </p>
-      </motion.header>
+    <section id="projects" className="section-block">
+      <div className="page-container">
+        <div className="section-header">
+          <div className="section-heading-row">
+            <span className="section-index">02</span>
+            <h2 className="section-title">Selected Projects</h2>
+            <div className="section-hairline" />
+          </div>
+          <p className="section-subtitle">
+            Click any project to inspect system architecture, security
+            highlights, and technology stack.
+          </p>
+        </div>
 
-      <div style={gridStyle}>
-        {projects.map((project, index) => (
+        {selectedSkill && (
           <motion.div
-            key={index}
-            style={cardStyle}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: index * 0.2, duration: 0.8 }}
-            whileHover={{
-              y: -10,
-              scale: 1.02,
-              boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.05)", // Soft shadow
-              borderColor: "#38B2AC",
-            }}
+            className="projects-filter-banner"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
           >
-            <span style={roleStyle}>{project.role}</span>
-            <h2 style={projectTitleStyle}>{project.title}</h2>
-            <span style={dateStyle}>{project.date}</span>
-            <p style={descStyle}>{project.desc}</p>
-            <div style={tagContainerStyle}>
-              {project.tags.map((tag) => (
-                <span key={tag} style={tagStyle}>
-                  {tag}
-                </span>
-              ))}
-            </div>
+            <span>
+              Highlighting projects using <strong>{selectedSkill}</strong>
+            </span>
+            <button
+              type="button"
+              className="projects-filter-clear"
+              onClick={onClearSkill}
+            >
+              Clear
+            </button>
           </motion.div>
-        ))}
+        )}
+
+        <div className="projects-list">
+          {PROJECTS.map((project, idx) => {
+            const isOpen = expandedId === project.id;
+            const isMatched =
+              selectedSkill && project.matchedSkills.includes(selectedSkill);
+            const isDimmed = selectedSkill && !isMatched;
+
+            return (
+              <motion.article
+                key={project.id}
+                className={`project-card ${
+                  isOpen ? "project-card--open" : ""
+                } ${isMatched ? "project-card--matched" : ""} ${
+                  isDimmed ? "project-card--dimmed" : ""
+                }`}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+              >
+                <button
+                  type="button"
+                  className="project-header-btn"
+                  onClick={() => setExpandedId(isOpen ? null : project.id)}
+                  aria-expanded={isOpen}
+                >
+                  <div className="project-header-main">
+                    <span className="project-meta-line">
+                      {project.index} · {project.role} · {project.period}
+                    </span>
+                    <h3 className="project-title">{project.title}</h3>
+                  </div>
+
+                  <div className="project-header-right">
+                    {!isOpen && (
+                      <div className="project-preview-tags">
+                        {project.tags.slice(0, 3).map((tag) => (
+                          <span key={tag} className="chip">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <span
+                      className={`project-toggle-pill ${
+                        !isOpen ? "project-toggle-pill--collapsed" : ""
+                      }`}
+                    >
+                      <PlusMinusIcon open={isOpen} size={13} />
+                      <span>{isOpen ? "Hide" : "Details"}</span>
+                    </span>
+                  </div>
+                </button>
+
+                <AnimatePresence initial={false}>
+                  {isOpen && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.26, ease: "easeOut" }}
+                      style={{ overflow: "hidden" }}
+                    >
+                      <div className="project-detail-inner">
+                        <p className="project-summary">{project.summary}</p>
+
+                        <div className="project-highlights-grid">
+                          {project.highlights.map((item) => (
+                            <div
+                              key={item.label}
+                              className="project-highlight-item"
+                            >
+                              <span className="project-highlight-label">
+                                {item.label}
+                              </span>
+                              <span className="project-highlight-value">
+                                {item.value}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="project-footer-row">
+                          <div className="project-tags-row">
+                            {project.tags.map((tag) => (
+                              <span key={tag} className="chip chip--teal">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+
+                          <a
+                            href={project.githubUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="project-github-link"
+                          >
+                            <GitHubIcon size={16} />
+                            <span>View on GitHub</span>
+                            <ArrowUpRightIcon size={14} />
+                          </a>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.article>
+            );
+          })}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 

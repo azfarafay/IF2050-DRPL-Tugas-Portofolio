@@ -1,198 +1,219 @@
-import React from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  EXPERIENCES,
+  PROFILE,
+  SKILL_CATEGORIES,
+  SKILLS,
+} from "../data/portfolio";
+import { PlusMinusIcon } from "../components/Icons";
+import "./About.css";
 
-const About = () => {
-  const containerStyle = {
-    padding: "6rem 2rem",
-    background: "#f0f0f0", // Clean Light background
-    color: "#2D3748", // Dark text
-    fontFamily: "'Inter', system-ui, -apple-system, sans-serif",
-    minHeight: "100vh",
-  };
+const About = ({ selectedSkill, onSelectSkill }) => {
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [openExpId, setOpenExpId] = useState(EXPERIENCES[0].id);
 
-  const sectionStyle = {
-    maxWidth: "1000px",
-    margin: "0 auto 6rem auto",
-  };
+  const visibleSkills =
+    activeCategory === "All"
+      ? SKILLS
+      : SKILLS.filter((skill) => skill.category === activeCategory);
 
-  const titleStyle = {
-    fontSize: "2.8rem",
-    fontWeight: "800",
-    marginBottom: "2rem",
-    color: "#38B2AC", // Teal accent
-    display: "flex",
-    alignItems: "center",
-    gap: "15px",
-  };
-
-  const lineStyle = {
-    height: "2px",
-    flexGrow: 1,
-    background: "linear-gradient(to right, #38B2AC, transparent)",
-  };
-
-  const textStyle = {
-    fontSize: "1.2rem",
-    lineHeight: "1.8",
-    color: "#4A5568", // Secondary text
-    backgroundColor: "#EDF2F7", // Card background
-    padding: "2.5rem",
-    borderRadius: "16px",
-    border: "1px solid #CBD5E1", // Light border
-  };
-
-  const gridStyle = {
-    display: "grid",
-    gridTemplateColumns: "repeat(auto-fill, minmax(140px, 1fr))",
-    gap: "1.25rem",
-    marginTop: "2rem",
-  };
-
-  const skillCardStyle = {
-    background: "#EDF2F7",
-    padding: "1.2rem",
-    borderRadius: "12px",
-    textAlign: "center",
-    border: "1px solid #CBD5E1",
-    fontSize: "1rem",
-    fontWeight: "600",
-    color: "#4A5568",
-    boxShadow: "0 4px 6px -1px rgba(0, 0, 0, 0.05)",
-  };
-
-  const listItemStyle = {
-    background: "#EDF2F7",
-    padding: "1.5rem 2rem",
-    borderRadius: "16px",
-    marginBottom: "1.25rem",
-    borderLeft: "6px solid #38B2AC",
-    color: "#4A5568",
-    border: "1px solid #CBD5E1",
-    borderLeftWidth: "6px",
-  };
-
-  const roleStyle = {
-    fontWeight: "700",
-    display: "block",
-    fontSize: "1.25rem",
-    color: "#38B2AC",
-    marginBottom: "0.5rem",
-  };
-
-  const orgStyle = {
-    color: "#4A5568",
-    fontSize: "1rem",
-    fontWeight: "500",
-  };
-
-  const skills = [
-    "JavaScript",
-    "Python",
-    "Java",
-    "C",
-    "SQL",
-    "React.js",
-    "Express.js",
-    "Node.js",
-    "Git",
-  ];
-
-  const experience = [
-    { role: "Vice Chairman of Operational", org: "KAT ITB 2026" },
-    {
-      role: "Staff of Accommodation and Transportation",
-      org: "KAT ITB 2025 & IMPACT 5.0",
-    },
-    { role: "Staff of Creative Event", org: "BPA STEI-K ITB 2024" },
-  ];
-
-  const sectionVariants = {
-    hidden: { opacity: 0, y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8, ease: "easeOut" },
-    },
+  const handleSkillClick = (skillName) => {
+    if (selectedSkill === skillName) {
+      onSelectSkill(null);
+    } else {
+      onSelectSkill(skillName);
+    }
   };
 
   return (
-    <div style={containerStyle} id="about">
-      {/* Profil Section */}
-      <motion.section
-        style={sectionStyle}
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        <div style={titleStyle}>
-          About Me <div style={lineStyle}></div>
+    <section id="about" className="section-block">
+      <div className="page-container">
+        <div className="section-header">
+          <div className="section-heading-row">
+            <span className="section-index">01</span>
+            <h2 className="section-title">About &amp; Workspace</h2>
+            <div className="section-hairline" />
+          </div>
+          <p className="section-subtitle">
+            Background, technical toolkit, organizational leadership, and what
+            is currently playing while I build.
+          </p>
         </div>
-        <p style={textStyle}>
-          Mahasiswa Sistem dan Teknologi Informasi dengan kemampuan dasar dalam
-          analisis sistem, pemrograman, dan visualisasi data. Terbiasa bekerja
-          dalam tim untuk menyelesaikan tantangan teknis dan mencapai tujuan
-          bersama secara efisien.
-        </p>
-      </motion.section>
 
-      {/* Tech Stack Section */}
-      <motion.section
-        style={sectionStyle}
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        <div style={titleStyle}>
-          Tech Stack <div style={lineStyle}></div>
-        </div>
-        <div style={gridStyle}>
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill}
-              style={skillCardStyle}
-              whileHover={{
-                scale: 1.05,
-                borderColor: "#38B2AC",
-                color: "#38B2AC",
-                boxShadow: "0 10px 15px -3px rgba(0, 0, 0, 0.05)",
-              }}
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: index * 0.05 }}
-            >
-              {skill}
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
+        <div className="about-bento-grid">
+          {/* Bento Module 1: Profile Bio */}
+          <motion.div
+            className="bento-card about-bio-card"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45 }}
+          >
+            <div>
+              <span className="card-eyebrow">Profile</span>
+              <p className="about-bio-text">{PROFILE.bio}</p>
+            </div>
+            <div className="about-bio-footnote">
+              <span>Major: {PROFILE.major} ({PROFILE.majorShort})</span>
+              <span>Base: {PROFILE.location}</span>
+            </div>
+          </motion.div>
 
-      {/* Pengalaman Organisasi Section */}
-      <motion.section
-        style={sectionStyle}
-        variants={sectionVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        <div style={titleStyle}>
-          Pengalaman Organisasi <div style={lineStyle}></div>
+          {/* Bento Module 2: Compact Spotify Player */}
+          <motion.div
+            className="bento-card about-spotify-card"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.06 }}
+          >
+            <span className="card-eyebrow">Currently Listening</span>
+            <div className="spotify-embed-wrap">
+              <iframe
+                title="Currently Listening on Spotify"
+                src={PROFILE.spotifyEmbedUrl}
+                className="spotify-iframe"
+                allowFullScreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+              />
+            </div>
+          </motion.div>
+
+          {/* Bento Module 3: Interactive Tech Stack */}
+          <motion.div
+            className="bento-card about-stack-card"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.1 }}
+          >
+            <div>
+              <span className="card-eyebrow">Tech Stack · Interactive</span>
+
+              <div
+                className="stack-filter-row"
+                role="tablist"
+                aria-label="Filter skills by category"
+              >
+                {SKILL_CATEGORIES.map((category) => (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeCategory === category}
+                    className={`stack-filter-btn ${
+                      activeCategory === category
+                        ? "stack-filter-btn--active"
+                        : ""
+                    }`}
+                    onClick={() => setActiveCategory(category)}
+                  >
+                    {category}
+                  </button>
+                ))}
+              </div>
+
+              <motion.div layout className="stack-chips-wrap" style={{ marginTop: 18 }}>
+                <AnimatePresence mode="popLayout">
+                  {visibleSkills.map((skill) => {
+                    const isSelected = selectedSkill === skill.name;
+                    return (
+                      <motion.button
+                        key={skill.name}
+                        layout
+                        type="button"
+                        initial={{ opacity: 0, scale: 0.92 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.92 }}
+                        transition={{ duration: 0.18 }}
+                        className={`skill-chip-btn ${
+                          isSelected ? "skill-chip-btn--selected" : ""
+                        }`}
+                        onClick={() => handleSkillClick(skill.name)}
+                        aria-pressed={isSelected}
+                      >
+                        {skill.name}
+                      </motion.button>
+                    );
+                  })}
+                </AnimatePresence>
+              </motion.div>
+            </div>
+
+            <div className="stack-hint-row">
+              <span>
+                {selectedSkill
+                  ? `Highlighting projects using ${selectedSkill}.`
+                  : "Click any skill to highlight matching projects below."}
+              </span>
+              {selectedSkill && (
+                <button
+                  type="button"
+                  className="stack-clear-btn"
+                  onClick={() => onSelectSkill(null)}
+                >
+                  Clear filter
+                </button>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Bento Module 4: Expandable Organizational Experience */}
+          <motion.div
+            className="bento-card about-exp-card"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, delay: 0.14 }}
+          >
+            <span className="card-eyebrow">Organizational Experience</span>
+
+            <div className="exp-list">
+              {EXPERIENCES.map((item) => {
+                const isOpen = openExpId === item.id;
+                return (
+                  <div
+                    key={item.id}
+                    className={`exp-item ${isOpen ? "exp-item--open" : ""}`}
+                  >
+                    <button
+                      type="button"
+                      className="exp-trigger"
+                      onClick={() => setOpenExpId(isOpen ? null : item.id)}
+                      aria-expanded={isOpen}
+                    >
+                      <span>
+                        <span className="exp-role">{item.role}</span>
+                        <span className="exp-org">{item.org}</span>
+                      </span>
+                      <span className="exp-toggle-icon">
+                        <PlusMinusIcon open={isOpen} size={13} />
+                      </span>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: "easeOut" }}
+                          style={{ overflow: "hidden" }}
+                        >
+                          <p className="exp-body">{item.summary}</p>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                );
+              })}
+            </div>
+          </motion.div>
         </div>
-        <div style={{ padding: 0 }}>
-          {experience.map((item, index) => (
-            <motion.div
-              key={index}
-              style={listItemStyle}
-              whileHover={{ x: 10, borderColor: "#38B2AC" }}
-            >
-              <span style={roleStyle}>{item.role}</span>
-              <span style={orgStyle}>{item.org}</span>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
-    </div>
+      </div>
+    </section>
   );
 };
 
